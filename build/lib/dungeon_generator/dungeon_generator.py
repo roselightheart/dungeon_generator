@@ -990,7 +990,8 @@ class Dungeon:
                     linewidth=linewidth,
                     edgecolor='k',
                     s=self.plot_size*self.encounter_marker_scale*D[i, j], 
-                    c=self.color_dict[D[i, j]]
+                    c=self.color_dict[D[i, j]],
+                    zorder=5
                 )
             elif D[i, j] == self.party_value:
                 self.ax.scatter(
