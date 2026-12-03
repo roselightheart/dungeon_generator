@@ -964,9 +964,10 @@ class Dungeon:
         self.fig = plt.figure(figsize=(self.plot_size*n/(m+n), self.plot_size*m/(m+n)))
         self.ax = self.fig.add_subplot()
         
-        self.plot_encounters()
         if obscure:
             self.obscure_plot(n_steps=n_steps)
+            
+        self.plot_encounters()
         self.plot_map(obscure=obscure)
 
         self.ax.set_facecolor(self.background_color)
@@ -990,7 +991,6 @@ class Dungeon:
                     edgecolor='k',
                     s=self.plot_size*self.encounter_marker_scale*D[i, j], 
                     c=self.color_dict[D[i, j]],
-                    zorder=5
                 )
             elif D[i, j] == self.party_value:
                 self.ax.scatter(
