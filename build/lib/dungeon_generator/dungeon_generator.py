@@ -1556,7 +1556,8 @@ class Dungeon:
             (j/self.m, 1 - (i+1)/self.n), 
             1/self.n, 
             1/self.m,
-            color=self.obscure_color
+            color=self.obscure_color,
+            zorder=10,
         )
         self.ax.add_patch(rect)
         
